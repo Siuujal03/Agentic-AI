@@ -97,11 +97,14 @@ function queryString(params: Record<string, string | number | boolean | undefine
   return result ? `?${result}` : "";
 }
 
-async function allPages<T>(path: string): Promise<Page<T>> {
-  const first = await request<Page<T>>(`${path}${queryString({ offset: 0, limit: PAGE_SIZE })}`);
+async function allPages<T>(
+  path: string,
+  params: Record<string, string | number | boolean | undefined> = {},
+): Promise<Page<T>> {
+  const first = await request<Page<T>>(`${path}${queryString({ ...params, offset: 0, limit: PAGE_SIZE })}`);
   const items = [...first.items];
   for (let offset = PAGE_SIZE; offset < first.total; offset += PAGE_SIZE) {
-    const page = await request<Page<T>>(`${path}${queryString({ offset, limit: PAGE_SIZE })}`);
+    const page = await request<Page<T>>(`${path}${queryString({ ...params, offset, limit: PAGE_SIZE })}`);
     items.push(...page.items);
   }
   return { ...first, items };
@@ -121,7 +124,7 @@ export const api = {
   },
   tasks: {
     list: (projectId?: UUID) =>
-      allPages<Task>(`/tasks${queryString({ project_id: projectId })}`),
+      allPages<Task>("/tasks", { project_id: projectId }),
     get: (id: UUID) => request<Task>(`/tasks/${id}`),
     create: (input: TaskInput) =>
       request<Task>("/tasks", { method: "POST", body: JSON.stringify(input) }),

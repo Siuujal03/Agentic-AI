@@ -108,7 +108,7 @@ class GeminiProvider:
         if output_schema is not None:
             config = types.GenerateContentConfig(
                 response_mime_type="application/json",
-                response_schema=output_schema,
+                response_json_schema=output_schema.model_json_schema(),
             )
         response = await client.aio.models.generate_content(
             model=self._model,
