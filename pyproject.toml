@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentic-workforce-orchestration"
+version = "0.1.0"
+description = "Backend foundation for multi-project workforce orchestration"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.13,<2",
+    "fastapi>=0.115,<1",
+    "google-genai>=1,<2",
+    "httpx>=0.27,<1",
+    "pgvector>=0.3,<1",
+    "pymupdf>=1.24,<2",
+    "psycopg[binary,pool]>=3.2,<4",
+    "pydantic-settings>=2.6,<3",
+    "python-multipart>=0.0.20,<1",
+    "numpy>=1.26,<3",
+    "ortools>=9.11,<10",
+    "scikit-learn>=1.5,<2",
+    "sentence-transformers>=3,<6",
+    "sqlalchemy>=2.0,<3",
+    "torch>=1.11,<3",
+    "uvicorn[standard]>=0.32,<1",
+    "langgraph>=1.2,<2",
+    "langgraph-checkpoint-postgres>=3.2,<4",
+    "plotly>=6.1.1,<7",
+    "kaleido>=1,<2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/app"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+

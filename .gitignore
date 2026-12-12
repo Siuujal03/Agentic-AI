@@ -1,0 +1,12 @@
+.venv/
+.env
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+.ruff_cache/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/coverage/
+
